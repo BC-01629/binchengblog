@@ -13,3 +13,4 @@ if (url or key) and '"discussion":' not in page.split(marker,1)[1].split('</scri
     page=page.replace(marker,marker+'"discussion":'+json.dumps(dict(url=url,key=key))+',',1)
 (out/'index.html').write_text(page,encoding='utf8')
 
+(out/'version.json').write_bytes(Path('version.json').read_bytes())
